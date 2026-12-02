@@ -102,7 +102,7 @@ Set `models.speaker_model` in `config.json`. All of these are ONNX and drop-in:
 > refuses to match rather than emitting nonsense identities, so a forgotten
 > re-enrol fails loudly instead of silently misidentifying people.
 
-The GPU is optional. If you have one, the component worth putting on it is **ASR**, not the embedder — with the model resident, embedding costs ~15ms per utterance on a Ryzen 5700, so the GPU buys nothing there. See [docker/README.md](docker/README.md) for the VRAM budget.
+The GPU is optional. If you have one, the component worth putting on it is **ASR**, not the embedder — with the model resident, embedding costs ~15ms per utterance on a Ryzen 5700, so the GPU buys nothing there. See [VoiceBM/docker/README.md](VoiceBM/docker/README.md) for the VRAM budget.
 
 ---
 
@@ -184,7 +184,7 @@ see [VoiceBM/custom_components/README.md](VoiceBM/custom_components/README.md).
 ### Docker
 
 ```bash
-cd docker
+cd VoiceBM/docker
 cp .env.example .env     # set MQTT_PASS
 docker compose up -d
 ```
@@ -209,7 +209,7 @@ Home Assistant connects to VoiceBM's **Wyoming proxy**, which resolves identity
 unmodified, applies the transcript gate, and returns the result. HA sees an
 ordinary ASR service. Any Wyoming ASR can sit behind it.
 
-Full details in [docker/README.md](docker/README.md).
+Full details in [VoiceBM/docker/README.md](VoiceBM/docker/README.md).
 
 ### Host install (systemd)
 
@@ -461,5 +461,5 @@ MIT License — see `LICENSE` for details.
 ---
 
 **Author:** David M. Dryver Sr.  
-**Repository:** https://github.com/cybericebyte/VoiceBM  
-**Version:** 2.1
+**Repository:** https://github.com/mikey0000/VoiceBM (fork of https://github.com/cybericebyte/VoiceBM)  
+**Version:** 2.2
